@@ -1,0 +1,13 @@
+[![make.fun · u-gabrieldo-one-shot-typescript-prompt-formula-7166b351](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351?utm_source=github&utm_medium=readme&utm_campaign=u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
+[![make.fun · rank](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/eager-otter-56/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/rank.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351?utm_source=github&utm_medium=readme&utm_campaign=u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
+[![make.fun · reward](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/eager-otter-56/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/reward.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351?utm_source=github&utm_medium=readme&utm_campaign=u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
+
+# One-Shot TypeScript Prompt Formula
+
+A reusable one-shot prompt formula for TypeScript: paste it to an AI coding agent to ship a clean, zero-bug TypeScript app in one pass. It sets strict typing with no escape hatches, Result-style error handling, exhaustive switches, zod boundary validation, vitest tests-first, and a four-command verification loop (tsc, eslint, vitest --coverage, build) whose green output is the required proof before shipping. Reuse it across projects by swapping the bracketed placeholders; CLI/API/UI variants keep the gates and change only the contract.
+
+Run: `python3 main.py` — writes `entry.txt` to `MAKEFUN_OUTPUT_DIR` (default `/output`).
+
+## Entry
+
+> Act as a staff TypeScript engineer shipping [MODULE] for [USER] on [STACK]. Contract: [INPUT TYPE] -> [OUTPUT TYPE]; errors: [ERROR UNION]. Non-negotiables: tsconfig strict:true with noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitOverride; zero any, as casts, @ts-ignore or non-null !. Return Result<T,E> (neverthrow style), never throw across modules; convert unknown catches with instanceof to typed E, handle every code. Switches on discriminated unions are exhaustive, ending in assertNever(x). Parse untrusted input with zod at the boundary; infer types from schemas. Write vitest tests first: happy, empty/boundary, each error code; mock only I/O. Verification loop, repeat until green: tsc --noEmit, eslint . --max-warnings 0, vitest run --coverage, npm run build; fix root causes, never weaken a check. Ship only with proof: paste all four green outputs, coverage, file list. Reuse: swap bracketed slots; for CLI/API/UI variants keep gates, change only contract.
